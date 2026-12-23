@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Adventure Book</title>
+
+    <!-- --- Links ---  -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/ico/book.png" />
+    <link rel="shortcut icon" href="./assets/ico/book.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/ico/book.png" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sriracha&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Trad+Guides&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <!-- --- Links ---  -->
+</head>
+<body>
+    
+    <div class="app">
+        <div class="book-stage" id="book">
+            <div class="page flex lg:flex-row flex-col">
+
+                <div class="flex justify-between lg:flex-col items-center lg:w-1/6 r-side lg:py-16 lg:h-full h-1/6 flex-row sm:px-24 lg:px-0 px-4">
+                    <div class="sm:w-16 sm:h-16 w-8 h-8 rounded-full az"></div>
+                    <div class="sm:w-16 sm:h-16 w-8 h-8 rounded-full az"></div>
+                    <div class="container-cord">
+                        <svg class="cordon-svg hidden lg:block" viewBox="0 0 200 800" xmlns="http://www.w3.org/2000/svg" style="transform-origin: center center;">
+                            <defs>
+                                <!-- Degradado para el ojete metálico -->
+                                <radialGradient id="ojete-grad" cx="40%" cy="40%" r="60%">
+                                    <stop offset="0%" stop-color="#e6c875"></stop>
+                                    <stop offset="50%" stop-color="#997a3d"></stop>
+                                    <stop offset="100%" stop-color="#4a3617"></stop>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- 2. Cordón Vertical Trasero (Cuerda izquierda) -->
+                            <path class="cordon-linea" d="M 94 50 L 94 750"></path>
+                            <path class="cordon-textura" d="M 94 50 L 94 750"></path>
+
+                            <!-- 3. Cordón Vertical Delantero (Cuerda derecha) -->
+                            <path class="cordon-linea" d="M 106 50 L 106 730"></path>
+                            <path class="cordon-textura" d="M 106 50 L 106 730"></path>
+
+                            <!-- 4. Lazos del Nudo (Detrás del nudo central) -->
+                            <!-- Oreja/Lazo Superior -->
+                            <path class="cordon-linea" d="M 106 380 C 106 200, 210 220, 190 310 C 170 380, 115 390, 115 390"></path>
+                            <path class="cordon-textura" d="M 106 380 C 106 200, 210 220, 190 310 C 170 380, 115 390, 115 390"></path>
+
+                            <!-- Oreja/Lazo Inferior -->
+                            <path class="cordon-linea" d="M 100 400 C 90 480, 160 620, 175 580 C 190 530, 105 420, 105 420"></path>
+                            <path class="cordon-textura" d="M 100 400 C 90 480, 160 620, 175 580 C 190 530, 105 420, 105 420"></path>
+
+                            <!-- Extremo Suelto Derecho -->
+                            <path class="cordon-linea" d="M 110 410 L 175 570"></path>
+                            <path class="cordon-textura" d="M 110 410 L 175 570"></path>
+
+                            <!-- 5. Nudo Central (Amarre envuelto) -->
+                            <g id="nudo-central">
+                                <!-- Vueltas de la cuerda envuelta -->
+                                <rect class="nudo-base" x="88" y="370" width="34" height="12" rx="6"></rect>
+                                <path class="nudo-trenza" d="M 90 376 L 120 376"></path>
+                                
+                                <rect class="nudo-base" x="87" y="380" width="36" height="12" rx="6"></rect>
+                                <path class="nudo-trenza" d="M 89 386 L 121 386"></path>
+
+                                <rect class="nudo-base" x="86" y="390" width="38" height="13" rx="6"></rect>
+                                <path class="nudo-trenza" d="M 88 396 L 122 396"></path>
+
+                                <rect class="nudo-base" x="87" y="401" width="36" height="12" rx="6"></rect>
+                                <path class="nudo-trenza" d="M 89 407 L 121 407"></path>
+
+                                <rect class="nudo-base" x="89" y="411" width="32" height="11" rx="5"></rect>
+                                <path class="nudo-trenza" d="M 91 416 L 119 416"></path>
+                            </g>
+                        </svg>
+
+                        <svg class="cordon-svg cordon-horizontal lg:hidden block" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg" style="transform-origin: center center;">
+                            <defs>
+                                <!-- Degradado para el ojete metálico -->
+                                <radialGradient id="ojete-grad-h" cx="40%" cy="40%" r="60%">
+                                    <stop offset="0%" stop-color="#e6c875"></stop>
+                                    <stop offset="50%" stop-color="#997a3d"></stop>
+                                    <stop offset="100%" stop-color="#4a3617"></stop>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Rotamos el grupo 90° en sentido horario y desplazamos para encajar en 800x200 -->
+                            <g transform="translate(800, 0) rotate(90)">
+                                <!-- 2. Cordón Horizontal Trasero (antes vertical izquierdo) -->
+                                <path class="cordon-linea" d="M 94 50 L 94 750"></path>
+                                <path class="cordon-textura" d="M 94 50 L 94 750"></path>
+
+                                <!-- 3. Cordón Horizontal Delantero (antes vertical derecho) -->
+                                <path class="cordon-linea" d="M 106 50 L 106 730"></path>
+                                <path class="cordon-textura" d="M 106 50 L 106 730"></path>
+
+                                <!-- 4. Lazos del Nudo (Detrás del nudo central) -->
+                                <path class="cordon-linea" d="M 106 380 C 106 200, 210 220, 190 310 C 170 380, 115 390, 115 390"></path>
+                                <path class="cordon-textura" d="M 106 380 C 106 200, 210 220, 190 310 C 170 380, 115 390, 115 390"></path>
+
+                                <path class="cordon-linea" d="M 100 400 C 90 480, 160 620, 175 580 C 190 530, 105 420, 105 420"></path>
+                                <path class="cordon-textura" d="M 100 400 C 90 480, 160 620, 175 580 C 190 530, 105 420, 105 420"></path>
+
+                                <!-- Extremo Suelto -->
+                                <path class="cordon-linea" d="M 110 410 L 175 570"></path>
+                                <path class="cordon-textura" d="M 110 410 L 175 570"></path>
+
+                                <!-- 5. Nudo Central (Amarre envuelto) -->
+                                <g id="nudo-central-h">
+                                    <rect class="nudo-base" x="88" y="370" width="34" height="12" rx="6"></rect>
+                                    <path class="nudo-trenza" d="M 90 376 L 120 376"></path>
+
+                                    <rect class="nudo-base" x="87" y="380" width="36" height="12" rx="6"></rect>
+                                    <path class="nudo-trenza" d="M 89 386 L 121 386"></path>
+
+                                    <rect class="nudo-base" x="86" y="390" width="38" height="13" rx="6"></rect>
+                                    <path class="nudo-trenza" d="M 88 396 L 122 396"></path>
+
+                                    <rect class="nudo-base" x="87" y="401" width="36" height="12" rx="6"></rect>
+                                    <path class="nudo-trenza" d="M 89 407 L 121 407"></path>
+
+                                    <rect class="nudo-base" x="89" y="411" width="32" height="11" rx="5"></rect>
+                                    <path class="nudo-trenza" d="M 91 416 L 119 416"></path>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div class="flex flex-1 items-center justify-center l-side lg:p-16 sm:p-12 p-8">
+
+                    <div class="box flex h-full items-center justify-center w-full">
+                        <div class="circle-text sm:p-8 relative">
+                            <div class="flex gap-1 items-center justify-center">
+                                <span class="uppercase">o</span>
+                                <span class="uppercase">u</span>
+                                <span class="uppercase">r</span>
+                            </div>
+                            <div class="flex gap-1 items-center justify-center">
+                                <span class="uppercase">a</span>
+                                <span class="uppercase">d</span>
+                                <span class="uppercase">v</span>
+                                <span class="uppercase">e</span>
+                                <span class="uppercase">n</span>
+                                <span class="uppercase">t</span>
+                                <span class="uppercase">u</span>
+                                <span class="uppercase">r</span>
+                                <span class="uppercase">e</span>
+                            </div>
+                            <div class="flex gap-1 items-center justify-center">
+                                <span class="uppercase">b</span>
+                                <span class="uppercase">o</span>
+                                <span class="uppercase">o</span>
+                                <span class="uppercase">k</span>
+                            </div>
+
+                            <div class="box-world">
+                                <span></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path fill="rgb(255, 229, 132)" d="M119.7 263.7L150.6 294.6C156.6 300.6 164.7 304 173.2 304L194.7 304C203.2 304 211.3 307.4 217.3 313.4L246.6 342.7C252.6 348.7 256 356.8 256 365.3L256 402.8C256 411.3 259.4 419.4 265.4 425.4L278.7 438.7C284.7 444.7 288.1 452.8 288.1 461.3L288.1 480C288.1 497.7 302.4 512 320.1 512C337.8 512 352.1 497.7 352.1 480L352.1 477.3C352.1 468.8 355.5 460.7 361.5 454.7L406.8 409.4C412.8 403.4 416.2 395.3 416.2 386.8L416.2 352.1C416.2 334.4 401.9 320.1 384.2 320.1L301.5 320.1C293 320.1 284.9 316.7 278.9 310.7L262.9 294.7C258.7 290.5 256.3 284.7 256.3 278.7C256.3 266.2 266.4 256.1 278.9 256.1L313.6 256.1C326.1 256.1 336.2 246 336.2 233.5C336.2 227.5 333.8 221.7 329.6 217.5L309.9 197.8C306 194 304 189.1 304 184C304 178.9 306 174 309.7 170.3L327 153C332.8 147.2 336.1 139.3 336.1 131.1C336.1 123.9 333.7 117.4 329.7 112.2C326.5 112.1 323.3 112 320.1 112C224.7 112 144.4 176.2 119.8 263.7zM528 320C528 285.4 519.6 252.8 504.6 224.2C498.2 225.1 491.9 228.1 486.7 233.3L473.3 246.7C467.3 252.7 463.9 260.8 463.9 269.3L463.9 304C463.9 321.7 478.2 336 495.9 336L520 336C522.5 336 525 335.7 527.3 335.2C527.7 330.2 527.8 325.1 527.8 320zM64 320C64 178.6 178.6 64 320 64C461.4 64 576 178.6 576 320C576 461.4 461.4 576 320 576C178.6 576 64 461.4 64 320z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="page relative flex justify-center items-center">
+                <div class="absolute item-pic lg:left-5 -rotate-6 lg:top-8 sm:left-4 sm:top-5 left-3 top-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/1.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:right-5 rotate-6 lg:top-8 sm:right-4 sm:top-5 top-3 right-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/12.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:right-5 rotate-6 lg:bottom-8 sm:bottom-5 sm:right-4 bottom-3 right-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/2.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:left-5 -rotate-6 lg:bottom-8 sm:bottom-5 sm:left-4 bottom-3 left-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/5.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <p class="playwrite lg:w-2/5 lg:leading-10 lg:text-2xl sm:text-xl sm:w-1/2 w-11/12 text-sm">
+                    En el tallo que apenas se sostiene,
+                    guarda el retoño un tímido latido,
+                    un pulso verde, frágil y encendido,
+                    que no sabe de prisa ni de dueño.
+                    Entre el rocío y el primer ensueño,
+                    abre un borde de luz, casi escondido,
+                    promesa limpia de lo no vivido,
+                    donde empieza a nacer todo un empeño.
+                </p>
+            </div>
+            <div class="page relative flex justify-center items-center">
+                
+                <div class="absolute item-pic lg:left-5 -rotate-6 lg:top-8 sm:left-4 sm:top-5 left-3 top-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/7.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:right-5 rotate-6 lg:top-8 sm:right-4 sm:top-5 top-3 right-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/6.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:right-5 rotate-6 lg:bottom-8 sm:bottom-5 sm:right-4 bottom-3 right-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/8.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:left-5 -rotate-6 lg:bottom-8 sm:bottom-5 sm:left-4 bottom-3 left-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/23.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <p class="playwrite lg:w-2/5 lg:leading-10 lg:text-2xl sm:text-xl sm:w-1/2 w-11/12 text-sm">
+                    No pide aplausos ni exige mañana,
+                    solo reclama un sorbo de templanza,
+                    esa terca manera que la esperanza
+                    tiene de asomarse por la ventana.
+                    Es un sí diminuto en la mañana,
+                    un verde que desarma la tardanza,
+                    el punto exacto donde el aire alcanza
+                    para volver lo frágil soberana.
+                </p>
+
+            </div>
+            <div class="page relative flex justify-center items-center">
+                
+                <div class="absolute item-pic lg:left-5 -rotate-6 lg:top-8 sm:left-4 sm:top-5 top-3 left-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/10.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:right-5 rotate-6 lg:top-8 sm:right-4 sm:top-5 top-3 right-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/12.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:right-5 rotate-6 lg:bottom-8 sm:bottom-5 sm:right-4 bottom-3 right-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/11.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:left-5 -rotate-6 lg:bottom-8 sm:bottom-5 sm:left-4 bottom-3 left-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/21.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <p class="playwrite lg:w-2/5 lg:leading-10 lg:text-2xl sm:text-xl sm:w-1/2 w-11/12 text-sm">
+                    Donde ayer hubo sombra y tierra quieta,
+                    hoy tiembla un nudo nuevo de memoria,
+                    una página en blanco, transitoria,
+                    que aún no conoce el peso del poeta.
+                    Crece sin prisa, fiel a su ruta secreta,
+                    como quien guarda a salvo una victoria,
+                    sabiendo que en lo mínimo se gloria
+                    lo que parece apenas una meta.
+                </p>
+
+            </div>
+            <div class="page relative flex justify-center items-center">
+                
+                <div class="absolute item-pic lg:left-5 -rotate-6 lg:top-8 sm:left-4 sm:top-5 top-3 left-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/13.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:right-5 rotate-6 lg:top-8 sm:right-4 sm:top-5 top-3 right-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/15.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:right-5 rotate-6 lg:bottom-8 sm:bottom-5 sm:right-4 bottom-3 right-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/14.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <div class="absolute item-pic lg:left-5 -rotate-6 lg:bottom-8 sm:bottom-5 sm:left-4 bottom-3 left-3">
+                    <div class="frame"></div>
+                    <span></span>
+                    <div class="bg-white sm:p-4 sm:pb-10 p-2 pb-5">
+                        <img src="./assets/pics/22.jpg" alt="Picture Art" loading="lazy" decoding="async" class="sm:w-44 w-28">
+                    </div>
+                </div>
+
+                <p class="playwrite lg:w-2/5 lg:leading-10 lg:text-2xl sm:text-xl sm:w-1/2 w-11/12 text-sm">
+                    A veces el comienzo es un detalle:
+                    un cáliz que se niega a ser olvido,
+                    un temblor vegetal, recién nacido,
+                    buscando sol en medio del detalle.
+                    No promete jardín ni gran estalle,
+                    apenas el calor de lo vivido,
+                    la prueba de que todo lo perdido
+                    puede volver a abrirse en cualquier valle.
+                </p>
+
+            </div>
+            <div class="page flex">
+
+                <div class="flex flex-1 items-center justify-center lg:p-16">
+
+                    <div class="box flex h-full items-center justify-center w-full">
+                        <div class="circle-text lg:p-8 relative">
+                            <div class="flex gap-1 items-center justify-center">
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">a</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">d</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">v</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">e</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">n</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">t</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">u</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">r</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">e</span>
+                            </div>
+                            <div class="flex gap-1 items-center justify-center">
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">a</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">w</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">a</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">i</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">t</span>
+                            </div>
+                            <div class="flex gap-1 items-center justify-center">
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">u</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">s</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">.</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">.</span>
+                                <span class="playwrite lg:text-2xl lg:leading-10 uppercase">.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="controls sm:p-3 rounded-full p-2">
+            <button class="lg:rotate-0 rotate-90" id="prev"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path fill="rgb(255, 255, 255)" d="M576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320C64 461.4 178.6 576 320 576C461.4 576 576 461.4 576 320zM188.7 308.7L292.7 204.7C297.3 200.1 304.2 198.8 310.1 201.2C316 203.6 320 209.5 320 216L320 272L416 272C433.7 272 448 286.3 448 304L448 336C448 353.7 433.7 368 416 368L320 368L320 424C320 430.5 316.1 436.3 310.1 438.8C304.1 441.3 297.2 439.9 292.7 435.3L188.7 331.3C182.5 325.1 182.5 314.9 188.7 308.7z"/></svg></button>
+            <button class="lg:rotate-0 rotate-90" id="next"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path fill="rgb(255, 255, 255)" d="M64 320C64 461.4 178.6 576 320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320zM451.3 331.3L347.3 435.3C342.7 439.9 335.8 441.2 329.9 438.8C324 436.4 320 430.5 320 424L320 368L224 368C206.3 368 192 353.7 192 336L192 304C192 286.3 206.3 272 224 272L320 272L320 216C320 209.5 323.9 203.7 329.9 201.2C335.9 198.7 342.8 200.1 347.3 204.7L451.3 308.7C457.5 314.9 457.5 325.1 451.3 331.3z"/></svg></button>
+        </div>
+    </div>
+
+    <audio id="bg-audio" src="./assets/mp3/married-life.mp3" loop autoplay preload="auto"></audio>
+    <script src="./assets/lib/jquery/jquery-4.1.0.min.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>
